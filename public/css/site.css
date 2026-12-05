@@ -1,0 +1,80 @@
+/* Public website styles. Colours and fonts arrive as CSS variables from the theme. */
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;font-family:var(--font-b);color:#1d1b19;line-height:1.65;background:#fff;--r:10px}
+body.style-elegant{--r:2px}
+body.style-playful{--r:22px}
+body.style-bold{--r:0}
+img{max-width:100%;display:block}
+a{color:var(--primary)}
+h1,h2,h3{font-family:var(--font-h);line-height:1.15;margin:0 0 .5em;color:var(--primary)}
+h2{font-size:clamp(1.7rem,3vw,2.4rem)}
+h3{font-size:1.2rem}
+p{margin:0 0 1em;max-width:68ch}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.wrap.narrow{max-width:760px}
+.block{padding:72px 0}
+.alt{background:color-mix(in srgb,var(--primary) 6%,#fff)}
+.muted{color:#5b5752}
+.lead{font-size:1.15rem}
+
+.site-nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 20px;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid #0000001a}
+.site-nav .brand{font-family:var(--font-h);font-weight:700;font-size:1.2rem;text-decoration:none;color:var(--primary)}
+.site-nav .brand img{height:38px;width:auto}
+.site-nav nav{display:flex;gap:18px;overflow-x:auto;white-space:nowrap}
+.site-nav nav a{text-decoration:none;color:#1d1b19;font-size:.95rem}
+.site-nav nav a:hover{color:var(--primary)}
+
+.hero{position:relative;display:flex;align-items:center;min-height:68vh;padding:80px 20px;background:var(--primary);color:#fff;overflow:hidden}
+.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero.has-image::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,color-mix(in srgb,var(--primary) 88%,#000) 0%,color-mix(in srgb,var(--primary) 45%,transparent) 70%)}
+.hero-inner{position:relative;z-index:1;max-width:1080px;width:100%;margin:0 auto}
+.hero h1{color:#fff;font-size:clamp(2.3rem,6vw,4.4rem);max-width:16ch}
+.hero .lead{max-width:48ch;color:#ffffffe6}
+.btn{display:inline-block;margin-top:8px;padding:13px 26px;background:var(--accent);color:#1d1b19;font-weight:600;text-decoration:none;border-radius:var(--r)}
+.btn:hover{filter:brightness(1.07)}
+
+.about-grid.with-image{display:grid;gap:40px;grid-template-columns:1.1fr .9fr;align-items:center}
+.about-img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:var(--r)}
+.ticks{list-style:none;padding:0;margin:20px 0 0}
+.ticks li{padding:6px 0 6px 28px;position:relative}
+.ticks li::before{content:"";position:absolute;left:0;top:14px;width:14px;height:8px;border-left:3px solid var(--accent);border-bottom:3px solid var(--accent);transform:rotate(-45deg)}
+
+.offer-list{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:0 48px;grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.offer-list li{padding:18px 0;border-bottom:1px solid #0000001f}
+.offer-head{display:flex;justify-content:space-between;gap:16px;align-items:baseline}
+.offer-head h3{margin:0}
+.price{font-weight:700;color:var(--primary);white-space:nowrap}
+.offer-list p{margin:6px 0 0;color:#4b4742}
+
+.gallery{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.gallery img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:var(--r)}
+
+.quotes{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.quotes figure{margin:0;padding:24px;background:#fff;border-left:4px solid var(--accent);border-radius:var(--r)}
+.quotes blockquote{margin:0 0 10px;font-size:1.05rem}
+.quotes figcaption{font-weight:600;color:var(--primary)}
+
+details{border-bottom:1px solid #0000001f;padding:14px 0}
+summary{cursor:pointer;font-weight:600;color:var(--primary)}
+details p{margin:10px 0 0}
+
+.contact-grid{display:grid;gap:40px;grid-template-columns:1fr 1fr;align-items:start}
+.contact dl{margin:0}
+.contact dt{font-weight:600;color:var(--primary);margin-top:14px}
+.contact dd{margin:2px 0 0}
+.pre{white-space:pre-line}
+.contact iframe{width:100%;height:340px;border:0;border-radius:var(--r)}
+.socials a{margin-right:16px}
+
+.site-footer{padding:28px 20px;text-align:center;background:var(--primary);color:#ffffffcc;font-size:.9rem}
+.site-footer p{margin:0 auto}
+
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+@media (max-width:760px){
+  .site-nav{flex-direction:column;align-items:flex-start;gap:6px}
+  .about-grid.with-image,.contact-grid{grid-template-columns:1fr}
+  .block{padding:52px 0}
+  .hero{min-height:56vh}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
